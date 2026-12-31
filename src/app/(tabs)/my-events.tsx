@@ -1,5 +1,5 @@
 import {useMemo,useState} from "react";
-import {Pressable,StyleSheet,Text} from "react-native";
+import {Pressable,StyleSheet,Text,View} from "react-native";
 import {router} from "expo-router";
 import {Screen} from "@/components/Screen";
 import {EmptyState} from "@/components/EmptyState";
@@ -16,5 +16,4 @@ export default function MyEventsScreen(){
  </Screen>;
 }
 function ViewTabs({tab,setTab}:{tab:"upcoming"|"past";setTab:(v:"upcoming"|"past")=>void}){return <View style={styles.tabs}><Pressable onPress={()=>setTab("upcoming")} style={[styles.tab,tab==="upcoming"&&styles.tabActive]}><Text style={[styles.tabText,tab==="upcoming"&&styles.tabTextActive]}>Upcoming</Text></Pressable><Pressable onPress={()=>setTab("past")} style={[styles.tab,tab==="past"&&styles.tabActive]}><Text style={[styles.tabText,tab==="past"&&styles.tabTextActive]}>Past</Text></Pressable></View>;}
-import {View} from "react-native";
 const styles=StyleSheet.create({screen:{paddingTop:28},eyebrow:{fontSize:10,letterSpacing:1.3,fontWeight:"800",color:theme.colors.primary},heading:{fontSize:30,fontWeight:"800",color:theme.colors.text,marginTop:8},subtitle:{color:theme.colors.textMuted,fontSize:14,marginTop:5},tabs:{flexDirection:"row",backgroundColor:theme.colors.surfaceMuted,padding:4,borderRadius:99,marginTop:26,marginBottom:20},tab:{flex:1,paddingVertical:10,alignItems:"center",borderRadius:99},tabActive:{backgroundColor:theme.colors.surface},tabText:{color:theme.colors.textMuted,fontSize:13,fontWeight:"600"},tabTextActive:{color:theme.colors.text,fontWeight:"800"}});

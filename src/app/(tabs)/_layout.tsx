@@ -1,0 +1,3 @@
+import {Tabs} from "expo-router";
+import {theme} from "@/constants/theme";
+export default function TabLayout(){return <Tabs screenOptions={{headerShown:false,tabBarActiveTintColor:theme.colors.primary,tabBarInactiveTintColor:theme.colors.textMuted,tabBarStyle:{height:68,paddingTop:8,paddingBottom:10,borderTopColor:theme.colors.border,backgroundColor:theme.colors.surface},tabBarLabelStyle:{fontSize:11,fontWeight:"600"}}}><Tabs.Screen name="index" options={{title:"Discover",tabBarLabel:"Discover"}}/><Tabs.Screen name="my-events" options={{title:"My Events",tabBarLabel:"My Events"}}/></Tabs>;}

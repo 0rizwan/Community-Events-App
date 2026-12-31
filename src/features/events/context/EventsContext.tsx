@@ -26,9 +26,9 @@ export function EventsProvider({children}:PropsWithChildren){
   return()=>{active=false;};
  },[refreshEvents]);
  useEffect(()=>{
-  if(!state.rsvpsHydrated)return;
+  if(!state.storageReady)return;
   void writeRsvps(state.rsvpedEventIds).catch((error:unknown)=>dispatch({type:"STORAGE_ERROR",message:error instanceof Error?error.message:"Your RSVP changes could not be saved."}));
- },[state.rsvpedEventIds,state.rsvpsHydrated]);
+ },[state.rsvpedEventIds,state.storageReady]);
  const toggleRsvp=useCallback((id:string)=>dispatch({type:"RSVP_TOGGLE",eventId:id}),[]);
  const value=useMemo<EventsContextValue>(()=>({
   events:state.events,rsvpedEventIds:state.rsvpedEventIds,rsvpsHydrated:state.rsvpsHydrated,status:state.status,error:state.error,storageError:state.storageError,

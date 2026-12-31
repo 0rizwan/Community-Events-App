@@ -3,7 +3,7 @@ import type {PropsWithChildren} from "react";
 import type {CommunityEvent,EventCategory} from "@/types/event";
 import {pendingEventsRepository} from "@/services/data-sources/eventsRepository";
 import {readRsvps,writeRsvps} from "@/services/storage/rsvpStorage";
-import {eventsReducer,initialEventsState} from "../store/eventsReducer";
+import {eventsReducer,initialEventsState,selectMyEvents} from "../store/eventsReducer";
 interface EventsContextValue{
  events:CommunityEvent[];rsvpedEventIds:string[];rsvpsHydrated:boolean;status:typeof initialEventsState.status;error:string|null;storageError:string|null;sourceName:string;
  toggleRsvp:(id:string)=>void;refreshEvents:()=>Promise<void>;getEvent:(id:string)=>CommunityEvent|undefined;
@@ -35,7 +35,7 @@ export function EventsProvider({children}:PropsWithChildren){
   sourceName:pendingEventsRepository.sourceName,toggleRsvp,refreshEvents,
   getEvent:id=>state.events.find(event=>event.id===id),
   getEventsByCategory:category=>category==="All"?state.events:state.events.filter(event=>event.category===category),
-  myEvents:state.events.filter(event=>state.rsvpedEventIds.includes(event.id)),
+  myEvents:selectMyEvents(state),
  }),[state,toggleRsvp,refreshEvents]);
  return <EventsContext.Provider value={value}>{children}</EventsContext.Provider>;
 }

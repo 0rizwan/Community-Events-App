@@ -7,7 +7,7 @@ import {useEvents} from "@/features/events/context/EventsContext";
 import {theme} from "@/constants/theme";
 export default function HostProfileScreen(){
  const {id}=useLocalSearchParams<{id:string}>(),{events,status,error,refreshEvents}=useEvents(),host=events.find(event=>event.host?.id===id)?.host;
- if(status==="loading")return <Screen><View style={styles.loading}><ActivityIndicator color={theme.colors.primary}/><Text style={styles.bio}>Loading host…</Text></View></Screen>;
+ if((status==="idle"||status==="loading"))return <Screen><View style={styles.loading}><ActivityIndicator color={theme.colors.primary}/><Text style={styles.bio}>Loading host…</Text></View></Screen>;
  if(status==="error")return <Screen><Pressable onPress={()=>router.back()}><Text style={styles.back}>← Back</Text></Pressable><EmptyState title="Host profile could not load" message={error??"Please try again."} action={<Pressable onPress={()=>void refreshEvents()} style={styles.retry}><Text style={styles.retryText}>Try again</Text></Pressable>}/></Screen>;
  if(!host)return <Screen><Pressable onPress={()=>router.back()}><Text style={styles.back}>← Back</Text></Pressable><EmptyState title="Host profile unavailable" message="Host details haven't been provided for this event source."/></Screen>;
  return <Screen><Pressable onPress={()=>router.back()}><Text style={styles.back}>← Back</Text></Pressable><View style={styles.profile}>

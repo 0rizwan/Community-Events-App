@@ -1,0 +1,39 @@
+import React,{createContext,useCallback,useContext,useEffect,useMemo,useReducer} from "react";
+import type {PropsWithChildren} from "react";
+import type {CommunityEvent,EventCategory} from "@/types/event";
+import {pendingEventsRepository} from "@/services/data-sources/eventsRepository";
+import {readRsvps,writeRsvps} from "@/services/storage/rsvpStorage";
+import {eventsReducer,initialEventsState} from "../store/eventsReducer";
+interface EventsContextValue {
+ events:CommunityEvent[]; rsvpedEventIds:string[]; status:typeof initialEventsState.status; error:string|null; storageError:string|null; sourceName:string;
+ toggleRsvp:(id:string)=>void; refreshEvents:()=>Promise<void>; getEvent:(id:string)=>CommunityEvent|undefined;
+ getEventsByCategory:(category:EventCategory|"All")=>CommunityEvent[]; myEvents:CommunityEvent[];
+}
+const EventsContext=createContext<EventsContextValue|null>(null);
+export function EventsProvider({children}:PropsWithChildren) {
+ const [state,dispatch]=useReducer(eventsReducer,initialEventsState);
+ const refreshEvents=useCallback(async()=>{
+  dispatch({type:"LOAD_START"});
+  try {dispatch({type:"LOAD_SUCCESS",events:await pendingEventsRepository.getEvents()});}
+  catch(error){dispatch({type:"LOAD_ERROR",message:error instanceof Error?error.message:"Unable to load events."});}
+ },[]);
+ useEffect(()=>{
+  let active=true;
+  void readRsvps().then(ids=>{if(active)dispatch({type:"RESTORE_RSVPS",eventIds:ids});}).catch((error:unknown)=>{
+   if(active)dispatch({type:"STORAGE_ERROR",message:error instanceof Error?error.message:"Saved RSVPs could not be restored."});
+  });
+  void refreshEvents();
+  return ()=>{active=false;};
+ },[refreshEvents]);
+ useEffect(()=>{void writeRsvps(state.rsvpedEventIds).catch((error:unknown)=>dispatch({type:"STORAGE_ERROR",message:error instanceof Error?error.message:"Your RSVP changes could not be saved."}));},[state.rsvpedEventIds]);
+ const toggleRsvp=useCallback((id:string)=>dispatch({type:"RSVP_TOGGLE",eventId:id}),[]);
+ const value=useMemo<EventsContextValue>(()=>({
+  events:state.events,rsvpedEventIds:state.rsvpedEventIds,status:state.status,error:state.error,storageError:state.storageError,
+  sourceName:pendingEventsRepository.sourceName,toggleRsvp,refreshEvents,
+  getEvent:id=>state.events.find(e=>e.id===id),
+  getEventsByCategory:category=>category==="All"?state.events:state.events.filter(e=>e.category===category),
+  myEvents:state.events.filter(e=>state.rsvpedEventIds.includes(e.id)),
+ }),[state,toggleRsvp,refreshEvents]);
+ return <EventsContext.Provider value={value}>{children}</EventsContext.Provider>;
+}
+export function useEvents(){const value=useContext(EventsContext);if(!value)throw new Error("useEvents must be used inside EventsProvider.");return value;}

@@ -23,3 +23,7 @@ export function eventsReducer(state:EventsState,action:EventsAction):EventsState
   default:return state;
  }
 }
+
+export function selectMyEvents(state:EventsState):CommunityEvent[]{
+ return state.events.filter(event=>state.rsvpedEventIds.includes(event.id));
+}

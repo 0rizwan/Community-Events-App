@@ -1,1 +1,7 @@
-module.exports={preset:"jest-expo",testMatch:["**/__tests__/**/*.test.[jt]s?(x)"],moduleNameMapper:{"^@/(.*)$":"<rootDir>/$1"},clearMocks:true};
+module.exports = {
+  preset: "jest-expo",
+  testMatch: ["**/__tests__/**/*.test.[jt]s?(x)"],
+  moduleNameMapper: { "^@/(.*)$": "<rootDir>/$1" },
+  setupFilesAfterEnv: ["<rootDir>/jest.setup.js"],
+  clearMocks: true,
+};

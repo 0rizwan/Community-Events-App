@@ -5,7 +5,7 @@ const storage=AsyncStorage as jest.Mocked<typeof AsyncStorage>;
 describe("RSVP persistence",()=>{
  beforeEach(()=>jest.clearAllMocks());
  it("persists and restores unique event IDs",async()=>{
-  storage.setItem.mockResolvedValue();storage.getItem.mockResolvedValue(JSON.stringify(["event-1","event-1","event-2"]));
+  storage.setItem.mockResolvedValue(undefined);storage.getItem.mockResolvedValue(JSON.stringify(["event-1","event-1","event-2"]));
   await writeRsvps(["event-1","event-1","event-2"]);
   expect(storage.setItem).toHaveBeenCalledWith(rsvpStorageKey,JSON.stringify(["event-1","event-2"]));
   await expect(readRsvps()).resolves.toEqual(["event-1","event-2"]);

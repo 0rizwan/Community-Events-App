@@ -7,7 +7,7 @@ import {useEvents} from "@/features/events/context/EventsContext";
 import {theme} from "@/constants/theme";
 export default function EventDetailScreen(){
  const {id}=useLocalSearchParams<{id:string}>(),{getEvent,rsvpedEventIds,toggleRsvp,status,error,refreshEvents}=useEvents(),event=getEvent(id);
- if(status==="loading")return <Screen><View style={styles.loading}><ActivityIndicator color={theme.colors.primary}/><Text style={styles.body}>Loading event…</Text></View></Screen>;
+ if((status==="idle"||status==="loading"))return <Screen><View style={styles.loading}><ActivityIndicator color={theme.colors.primary}/><Text style={styles.body}>Loading event…</Text></View></Screen>;
  if(status==="error")return <Screen><Pressable onPress={()=>router.back()}><Text style={styles.back}>← Back</Text></Pressable><EmptyState title="Event could not load" message={error??"Please try again."} action={<Pressable onPress={()=>void refreshEvents()} style={styles.retry}><Text style={styles.retryText}>Try again</Text></Pressable>}/></Screen>;
  if(!event)return <Screen><Pressable onPress={()=>router.back()}><Text style={styles.back}>← Back</Text></Pressable><EmptyState title="Event not found" message="This event may no longer be available."/></Screen>;
  const joined=rsvpedEventIds.includes(event.id);

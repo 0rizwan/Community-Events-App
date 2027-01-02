@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import {
     ActivityIndicator,
     Pressable,
@@ -23,7 +23,6 @@ export default function DiscoverScreen() {
         columns = width >= 768 ? 2 : 1;
 
     const [category, setCategory] = useState<EventCategory | "All">("All");
-    const [isRetrying, setIsRetrying] = useState(false);
 
     const {
         events,
@@ -37,16 +36,10 @@ export default function DiscoverScreen() {
         storageError,
     } = useEvents();
 
-    const handleRetry = async () => {
-        if (isRetrying) return;
-
-        setIsRetrying(true);
-        try {
-            await refreshEvents();
-        } finally {
-            setIsRetrying(false);
-        }
-    };
+    const handleRetry = useCallback(() => {
+        if (status === "loading") return;
+        void refreshEvents();
+    }, [refreshEvents, status]);
 
     const visible = useMemo(
         () => getEventsByCategory(category),
@@ -108,7 +101,7 @@ export default function DiscoverScreen() {
             {(status === "idle" || status === "loading") && (
                 <View style={styles.loading}>
                     <ActivityIndicator color={theme.colors.primary} />
-                    <Text style={styles.subtitle}>{isRetrying ? "Retrying…" : "Finding events…"}</Text>
+                    <Text style={styles.subtitle}>{status === "loading" && error ? "Retrying events…" : "Finding events…"}</Text>
                 </View>
             )}
 
@@ -118,11 +111,15 @@ export default function DiscoverScreen() {
                     message={error ?? "Please try again."}
                     action={
                         <Pressable
-                            onPress={() => void handleRetry()}
-                            disabled={isRetrying}
-                            style={[styles.retry, isRetrying && styles.retryDisabled]}
+                            onPress={handleRetry}
+                            disabled={status === "loading"}
+                            accessibilityRole="button"
+                            accessibilityLabel="Retry loading events"
+                            testID="retry-events-button"
+                            hitSlop={10}
+                            style={[styles.retry, status === "loading" && styles.retryDisabled]}
                         >
-                            <Text style={styles.retryText}>{isRetrying ? "Retrying…" : "Try again"}</Text>
+                            <Text style={styles.retryText}>{status === "loading" ? "Retrying…" : "Try again"}</Text>
                         </Pressable>
                     }
                     icon="!"

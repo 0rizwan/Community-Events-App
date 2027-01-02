@@ -2,12 +2,14 @@ import { theme } from "@/constants/theme";
 import { Tabs } from "expo-router";
 import { Text } from "react-native";
 
-function TabIcon({ name, color }: { name: "discover" | "events"; color: string }) {
+function TabIcon({ name, color }: { name: "discover" | "events"; color: unknown }) {
+    const iconColor = typeof color === "string" ? color : theme.colors.text;
+
     return (
         <Text
             accessibilityElementsHidden
             importantForAccessibility="no"
-            style={{ color, fontSize: 22, lineHeight: 25, fontWeight: "700" }}
+            style={{ color: iconColor, fontSize: 22, lineHeight: 25, fontWeight: "700" }}
         >
             {name === "discover" ? "⌕" : "▤"}
         </Text>

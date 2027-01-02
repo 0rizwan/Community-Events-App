@@ -39,12 +39,12 @@ describe("EventCard RSVP", () => {
             screen.getByRole("button", { name: "RSVP to event" }),
         );
 
-        expect(screen.getByText(/11\\s+attending/)).toBeTruthy();
+        expect(screen.getByText(/11\s+attending/)).toBeTruthy();
         expect(screen.getByText("✓ Going")).toBeTruthy();
 
         await fireEvent.press(screen.getByRole("button", { name: "Cancel RSVP" }));
 
-        expect(screen.getByText(/10\\s+attending/)).toBeTruthy();
+        expect(screen.getByText(/10\s+attending/)).toBeTruthy();
         expect(screen.getByText("＋ RSVP")).toBeTruthy();
     });
 });

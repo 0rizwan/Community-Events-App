@@ -32,8 +32,8 @@ function EventCardHarness() {
 }
 
 describe("EventCard RSVP", () => {
-    it("updates the RSVP label and attendee count when toggled", () => {
-        render(<EventCardHarness />);
+    it("updates the RSVP label and attendee count when toggled", async () => {
+        await render(<EventCardHarness />);
 
         fireEvent.press(
             screen.getByRole("button", { name: "RSVP to event" }),

@@ -8,7 +8,7 @@ import {
     useReducer,
 } from "react";
 
-import { pendingEventsRepository } from "@/services/data-sources/eventsRepository";
+import { eventsRepository } from "@/services/data-sources/eventsRepository";
 import { readRsvps, writeRsvps } from "@/services/storage/rsvpStorage";
 import type { CommunityEvent, EventCategory } from "@/types/event";
 
@@ -44,7 +44,7 @@ export function EventsProvider({ children }: PropsWithChildren) {
         try {
             dispatch({
                 type: "LOAD_SUCCESS",
-                events: await pendingEventsRepository.getEvents(),
+                events: await eventsRepository.getEvents(),
             });
         } catch (error) {
             dispatch({
@@ -112,7 +112,7 @@ export function EventsProvider({ children }: PropsWithChildren) {
             status: state.status,
             error: state.error,
             storageError: state.storageError,
-            sourceName: pendingEventsRepository.sourceName,
+            sourceName: eventsRepository.sourceName,
             toggleRsvp,
             refreshEvents,
             getEvent: (id) => state.events.find((event) => event.id === id),

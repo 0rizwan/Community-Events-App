@@ -1,4 +1,5 @@
 import { adaptApiEvents } from "@/adapters/apiEventAdapter";
+import { adaptLocalEvents } from "@/adapters/localEventAdapter";
 import localEvents from "@/data/sample.json";
 import { fetchEvents } from "@/services/api/eventsApi";
 import type { CommunityEvent } from "@/types/event";
@@ -15,7 +16,7 @@ export interface EventsRepository {
 }
 
 function loadLocalEvents(): CommunityEvent[] {
-  return adaptApiEvents(localEvents);
+  return adaptLocalEvents(localEvents);
 }
 
 export function createEventsRepository(): EventsRepository {

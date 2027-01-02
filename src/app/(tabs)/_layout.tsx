@@ -1,5 +1,18 @@
 import { theme } from "@/constants/theme";
 import { Tabs } from "expo-router";
+import { Text } from "react-native";
+
+function TabIcon({ name, color }: { name: "discover" | "events"; color: string }) {
+    return (
+        <Text
+            accessibilityElementsHidden
+            importantForAccessibility="no"
+            style={{ color, fontSize: 22, lineHeight: 25, fontWeight: "700" }}
+        >
+            {name === "discover" ? "⌕" : "▤"}
+        </Text>
+    );
+}
 
 export default function TabLayout() {
     return (
@@ -23,11 +36,19 @@ export default function TabLayout() {
         >
             <Tabs.Screen
                 name="index"
-                options={{ title: "Discover", tabBarLabel: "Discover" }}
+                options={{
+                    title: "Discover",
+                    tabBarLabel: "Discover",
+                    tabBarIcon: ({ color }) => <TabIcon name="discover" color={color} />,
+                }}
             />
             <Tabs.Screen
                 name="my-events"
-                options={{ title: "My Events", tabBarLabel: "My Events" }}
+                options={{
+                    title: "My Events",
+                    tabBarLabel: "My Events",
+                    tabBarIcon: ({ color }) => <TabIcon name="events" color={color} />,
+                }}
             />
         </Tabs>
     );

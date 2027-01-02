@@ -35,6 +35,15 @@ export default function EventDetailScreen() {
         ? getEventAttendeePreviews(event.id, SAMPLE_ATTENDEES)
         : [];
 
+    const handleBack = () => {
+        if (router.canGoBack()) {
+            router.back();
+            return;
+        }
+
+        router.replace(from === "my-events" ? "/my-events" : "/");
+    };
+
     if (status === "idle" || status === "loading") {
         return (
             <Screen>
@@ -49,7 +58,7 @@ export default function EventDetailScreen() {
     if (status === "error") {
         return (
             <Screen>
-                <Pressable onPress={() => router.back()}>
+                <Pressable onPress={handleBack}>
                     <Text style={styles.back}>{backLabel}</Text>
                 </Pressable>
 
@@ -72,7 +81,7 @@ export default function EventDetailScreen() {
     if (!event) {
         return (
             <Screen>
-                <Pressable onPress={() => router.back()}>
+                <Pressable onPress={handleBack}>
                     <Text style={styles.back}>{backLabel}</Text>
                 </Pressable>
 
@@ -91,7 +100,7 @@ export default function EventDetailScreen() {
             <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={backLabel.replace("← ", "")}
-                onPress={() => router.back()}
+                onPress={handleBack}
             >
                 <Text style={styles.back}>{backLabel}</Text>
             </Pressable>

@@ -2,59 +2,51 @@
 
 A cross-platform community events application built with Expo, React Native and TypeScript.
 
-## Current implementation
+## Features
 
-The application foundation includes:
-
-- Expo Router routes for Discover, Event Detail, My Events and Host Profile.
-- Responsive event cards: one column below 768px and two columns from 768px.
-- Category filter controls for Music, Sports, Tech, Food and Other.
+- Expo Router screens for Discover, Event Detail, My Events and Host Profile.
+- Responsive event grid: one column below 768px, two columns from 768px.
+- Music, Sports, Tech, Food and Other category filters.
 - Context API + `useReducer` for event and RSVP state.
 - AsyncStorage persistence for RSVP event IDs.
-- Reusable event cards, empty states and image fallbacks.
-- Web route paths at `/event/{id}` and native scheme `eventsapp://event/{id}`.
-- Reducer, storage and EventCard RSVP tests.
+- Web event paths at `/event/{id}` and native `eventsapp://event/{id}` links.
+- Loading, empty, error and image fallback states.
 
 ## Data sources
 
-The app supports two independently selectable sources that normalize into the
-same `CommunityEvent` model:
+The app supports two selectable sources, both normalized into the same
+`CommunityEvent` model:
 
-- **Mocki API** (default): `GET https://mocki.io/v1/a29f4230-c72c-4b81-976d-e2025f093cf9`
+- **Mocki API**: `GET https://mocki.io/v1/a29f4230-c72c-4b81-976d-e2025f093cf9`
 - **Bundled JSON**: `src/data/sample.json`
 
-The source is selected with `EXPO_PUBLIC_EVENTS_SOURCE=api` or
-`EXPO_PUBLIC_EVENTS_SOURCE=local`. API mode falls back to the bundled JSON by
-default if the request or payload validation fails. The Discover screen displays
-the active source, including when fallback is used. Set
-`EXPO_PUBLIC_EVENTS_FALLBACK=false` to disable fallback.
+Both sources use a root-level JSON array. Each event includes `id`,
+`title`, `category`, `description`, `date`, `location`,
+`attendeeCount`, `imageUrl`, and a nested `host` object with `id`,
+`name`, and optional `bio` / `avatarUrl`. Events from the same host reuse
+the same host ID. The adapter maps source `date` to canonical `startsAt`.
 
-Copy `.env.example` to `.env` to configure these values, then restart Expo
-after changing them.
+Configure `EXPO_PUBLIC_EVENTS_SOURCE=api` or `local`. API mode falls back
+to bundled JSON by default when the request or payload validation fails.
+The Discover screen displays the active source, including fallback status.
+Set `EXPO_PUBLIC_EVENTS_FALLBACK=false` to disable fallback.
 
-The supplied records include event identity, title, category, date, location,
-attendee count, host name and cover image. They do not include descriptions,
-host biographies/avatars, or attendee profiles/avatars. The app therefore
-shows explicit unavailable-content messages instead of inventing those details.
-The provided event dates are all in 2025/early 2026, so they are historical as
-of January 2027; the upcoming My Events section will remain empty for these
-records unless the source is updated with future events.
+Copy `.env.example` to `.env` and restart Expo after changing configuration.
 
-## Requirements
+The supplied data contains event descriptions and host biographies, but no
+attendee profile records or host avatar URLs. Event Detail shows an honest
+unavailable message for attendee profiles rather than inventing people.
+RSVP counts are updated locally and RSVP IDs persist through AsyncStorage.
 
-- Node.js LTS
-- npm
-- Expo-compatible iOS Simulator, Android emulator/device, or web browser
+As of January 2, 2027, events dated before that date are past; events dated
+January 10, 2027 onward can appear in upcoming events.
 
-Install dependencies:
+## Setup
+
+Requirements: Node.js LTS, npm, and an Expo-compatible simulator/device or browser.
 
 ```bash
 npm install
-```
-
-Start the development server:
-
-```bash
 npm start
 ```
 
@@ -69,31 +61,21 @@ npm run web
 Run tests:
 
 ```bash
-npm test
+npm test -- --runInBand
 ```
 
-## Technical decisions
+## Architecture
 
-### Navigation
+- **Navigation:** Expo Router; route definitions live under `src/app/`.
+- **State:** Context API + `useReducer` keeps event data and RSVP state
+  predictable and prevents duplicate RSVP IDs.
+- **Persistence:** AsyncStorage stores RSVP event IDs, not duplicate event
+  records. Restoration is coordinated before persisting changes.
+- **Data layer:** API and local JSON services use adapters outside UI screens.
+- **Responsive UI:** Discover uses the 768px breakpoint.
 
-Expo Router owns navigation and route definitions live under `src/app/`. Dynamic event and host routes use route parameters. The `eventsapp` scheme is configured in `app.json`; Expo Router maps the same route to native deep links and web paths.
+## Verification
 
-### State management
-
-Context API + `useReducer` keeps event data and RSVP state in one predictable application store. Reducer actions make attendee-count changes deterministic and prevent duplicate RSVP IDs. Screens consume state through the `useEvents` hook.
-
-### Persistence
-
-AsyncStorage stores only RSVP event IDs, not a duplicate copy of event data. The app restores IDs before allowing RSVP changes to be persisted, avoiding the common startup race where an initial empty state overwrites saved RSVPs.
-
-### Component architecture
-
-Route components compose focused reusable components such as `EventCard`, `Screen` and `EmptyState`. Source-specific parsing and network access stay outside UI components.
-
-### Responsive layout
-
-The Discover feed switches between one and two columns using the 768px breakpoint. Card width is derived from the available layout width.
-
-## Verification status
-
-Tests and Expo checks must be executed in an environment with dependencies installed. The current development container cannot reach GitHub or the npm registry, so no test, typecheck, lint or web-build result is claimed yet. The lockfile must be regenerated with the final Expo-compatible dependency resolution before using `npm ci`.
+After pulling changes, run `npm test -- --runInBand`, `npx tsc --noEmit`,
+and `npx expo-doctor`. Verify the remote API and image URLs in the running
+app; repository edits alone do not prove the hosted service is reachable.

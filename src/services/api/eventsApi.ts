@@ -1,4 +1,4 @@
-export const EVENTS_API_URL = "https://mocki.io/v1/d9897750-0bec-4d24-966f-49fb8676e7bf";
+export const EVENTS_API_URL = "https://mocki.io/v1/a29f4230-c72c-4b81-976d-e2025f093cf9";
 
 const REQUEST_TIMEOUT_MS = 10_000;
 

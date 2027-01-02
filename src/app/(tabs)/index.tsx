@@ -88,7 +88,7 @@ export default function DiscoverScreen() {
 
             <View style={styles.sectionHeader}>
                 <Text style={styles.sectionTitle}>
-                    {category === "All" ? "Upcoming around you" : category}
+                    {category === "All" ? "Community events" : category}
                 </Text>
 
                 <Text style={styles.source}>{sourceName}</Text>

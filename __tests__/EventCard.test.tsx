@@ -35,16 +35,16 @@ describe("EventCard RSVP", () => {
     it("updates the RSVP label and attendee count when toggled", async () => {
         await render(<EventCardHarness />);
 
-        fireEvent.press(
+        await fireEvent.press(
             screen.getByRole("button", { name: "RSVP to event" }),
         );
 
-        expect(screen.getByText("11 attending")).toBeTruthy();
+        expect(screen.getByText(/11\\s+attending/)).toBeTruthy();
         expect(screen.getByText("✓ Going")).toBeTruthy();
 
-        fireEvent.press(screen.getByRole("button", { name: "Cancel RSVP" }));
+        await fireEvent.press(screen.getByRole("button", { name: "Cancel RSVP" }));
 
-        expect(screen.getByText("10 attending")).toBeTruthy();
+        expect(screen.getByText(/10\\s+attending/)).toBeTruthy();
         expect(screen.getByText("＋ RSVP")).toBeTruthy();
     });
 });

@@ -39,7 +39,7 @@ export default function TabLayout() {
                 options={{
                     title: "Discover",
                     tabBarLabel: "Discover",
-                    tabBarIcon: ({ color }) => <TabIcon name="discover" color={color} />,
+                    tabBarIcon: ({ color }) => <TabIcon name="discover" color={color ?? theme.colors.text} />,
                 }}
             />
             <Tabs.Screen
@@ -47,7 +47,7 @@ export default function TabLayout() {
                 options={{
                     title: "My Events",
                     tabBarLabel: "My Events",
-                    tabBarIcon: ({ color }) => <TabIcon name="events" color={color} />,
+                    tabBarIcon: ({ color }) => <TabIcon name="events" color={color ?? theme.colors.text} />,
                 }}
             />
         </Tabs>

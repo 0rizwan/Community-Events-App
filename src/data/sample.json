@@ -1,153 +1,227 @@
-
 [
   {
     "id": "evt-001",
     "title": "Dubai Tech Meetup",
     "category": "Tech",
+    "description": "Connect with Dubai's developer community, explore emerging technologies, and exchange ideas through technical talks and interactive networking sessions.",
     "date": "2026-09-15T18:00:00Z",
     "location": "Dubai Internet City",
     "attendeeCount": 142,
-    "hostName": "GDG Dubai",
+    "host": {
+      "id": "host-001",
+      "name": "GDG Dubai",
+      "bio": "A developer community bringing technology enthusiasts together to learn, collaborate, and explore Google's developer technologies."
+    },
     "imageUrl": "https://picsum.photos/id/1054/300/200"
   },
   {
     "id": "evt-002",
     "title": "Dubai Music Festival",
     "category": "Music",
+    "description": "Experience an evening of live performances, diverse musical styles, and unforgettable entertainment featuring talented local and international artists.",
     "date": "2026-10-05T19:00:00Z",
     "location": "Dubai Festival City",
     "attendeeCount": 350,
-    "hostName": "Dubai Events Group",
+    "host": {
+      "id": "host-002",
+      "name": "Dubai Events Group",
+      "bio": "An event management organization creating memorable entertainment experiences, cultural celebrations, music festivals, and large-scale community gatherings across Dubai."
+    },
     "imageUrl": "https://picsum.photos/id/1010/300/200"
   },
   {
     "id": "evt-003",
     "title": "Startup Networking Night",
     "category": "Other",
+    "description": "Meet ambitious founders, startup professionals, and potential collaborators while discussing business challenges, investment opportunities, and ideas for building successful ventures.",
     "date": "2026-10-12T17:30:00Z",
     "location": "Dubai Marina",
     "attendeeCount": 95,
-    "hostName": "Startup Grind Dubai",
+    "host": {
+      "id": "host-003",
+      "name": "Startup Grind Dubai",
+      "bio": "A startup-focused community connecting entrepreneurs through networking, founder stories, mentorship, and conversations about building successful businesses."
+    },
     "imageUrl": "https://picsum.photos/id/1011/300/200"
   },
   {
     "id": "evt-004",
     "title": "Web Development Workshop",
     "category": "Tech",
+    "description": "Build practical web development skills through hands-on exercises covering modern frontend technologies, responsive interfaces, and application development best practices.",
     "date": "2026-10-20T14:00:00Z",
     "location": "Dubai Knowledge Park",
     "attendeeCount": 78,
-    "hostName": "Code Academy UAE",
+    "host": {
+      "id": "host-001",
+      "name": "GDG Dubai",
+      "bio": "A developer community bringing technology enthusiasts together to learn, collaborate, and explore Google's developer technologies."
+    },
     "imageUrl": "https://picsum.photos/id/1012/300/200"
   },
   {
     "id": "evt-005",
     "title": "Dubai Food Carnival",
     "category": "Food",
+    "description": "Discover a vibrant selection of street food, regional specialties, creative desserts, and culinary experiences prepared by food vendors and independent chefs.",
     "date": "2026-11-02T12:00:00Z",
     "location": "Jumeirah Beach",
     "attendeeCount": 210,
-    "hostName": "Dubai Foodies",
+    "host": {
+      "id": "host-004",
+      "name": "Dubai Foodies",
+      "bio": "A food-loving community celebrating Dubai's culinary diversity through food festivals, local restaurant discoveries, and gatherings that bring food enthusiasts together."
+    },
     "imageUrl": "https://picsum.photos/id/1013/300/200"
   },
   {
     "id": "evt-006",
     "title": "Photography Meetup",
     "category": "Other",
+    "description": "Explore creative photography techniques, exchange composition tips, and capture interesting architectural and artistic scenes alongside fellow photography enthusiasts.",
     "date": "2026-11-10T16:00:00Z",
     "location": "Alserkal Avenue",
     "attendeeCount": 64,
-    "hostName": "Dubai Photography Club",
+    "host": {
+      "id": "host-005",
+      "name": "Dubai Photography Club",
+      "bio": "A photography community for hobbyists and professionals to share creative work, improve their camera skills, and explore visual storytelling together."
+    },
     "imageUrl": "https://picsum.photos/id/1014/300/200"
   },
   {
     "id": "evt-007",
     "title": "Blockchain & Web3 Conference",
     "category": "Tech",
+    "description": "Explore decentralized technologies, blockchain infrastructure, smart contracts, and the evolving Web3 ecosystem through expert discussions and industry networking.",
     "date": "2026-11-18T11:00:00Z",
     "location": "Dubai International Financial Centre",
     "attendeeCount": 280,
-    "hostName": "Web3 Dubai",
+    "host": {
+      "id": "host-001",
+      "name": "GDG Dubai",
+      "bio": "A developer community bringing technology enthusiasts together to learn, collaborate, and explore Google's developer technologies."
+    },
     "imageUrl": "https://picsum.photos/id/1015/300/200"
   },
   {
     "id": "evt-008",
     "title": "Dubai Football Tournament",
     "category": "Sports",
+    "description": "Watch local football teams compete in an exciting tournament celebrating teamwork, sportsmanship, and the growing football community in Dubai.",
     "date": "2026-12-01T08:30:00Z",
     "location": "Dubai Sports City",
     "attendeeCount": 120,
-    "hostName": "Dubai Sports Club",
+    "host": {
+      "id": "host-002",
+      "name": "Dubai Events Group",
+      "bio": "An event management organization creating memorable entertainment experiences, cultural celebrations, music festivals, and large-scale community gatherings across Dubai."
+    },
     "imageUrl": "https://picsum.photos/id/1016/300/200"
   },
   {
     "id": "evt-009",
     "title": "UI/UX Design Workshop",
     "category": "Tech",
+    "description": "Learn to create intuitive digital experiences by exploring user research, wireframing, interface design principles, prototyping, and usability testing.",
     "date": "2026-12-08T13:00:00Z",
     "location": "Dubai Design District",
     "attendeeCount": 88,
-    "hostName": "Designers UAE",
+    "host": {
+      "id": "host-005",
+      "name": "Dubai Photography Club",
+      "bio": "A photography community for hobbyists and professionals to share creative work, improve their camera skills, and explore visual storytelling together."
+    },
     "imageUrl": "https://picsum.photos/id/1018/300/200"
   },
   {
     "id": "evt-010",
     "title": "Cloud Computing Meetup",
     "category": "Tech",
+    "description": "Discuss cloud-native architecture, containerization, scalable infrastructure, and modern deployment practices with engineers working across cloud technologies.",
     "date": "2026-12-15T18:30:00Z",
     "location": "Dubai Internet City",
     "attendeeCount": 156,
-    "hostName": "Cloud Native Dubai",
+    "host": {
+      "id": "host-001",
+      "name": "GDG Dubai",
+      "bio": "A developer community bringing technology enthusiasts together to learn, collaborate, and explore Google's developer technologies."
+    },
     "imageUrl": "https://picsum.photos/id/1020/300/200"
   },
   {
     "id": "evt-011",
     "title": "Live Jazz Night",
     "category": "Music",
+    "description": "Enjoy an intimate jazz experience featuring live instrumental performances, improvisational arrangements, and the timeless sounds of classic and contemporary jazz.",
     "date": "2027-01-10T19:00:00Z",
     "location": "Dubai Opera",
     "attendeeCount": 520,
-    "hostName": "Dubai Music Society",
+    "host": {
+      "id": "host-002",
+      "name": "Dubai Events Group",
+      "bio": "An event management organization creating memorable entertainment experiences, cultural celebrations, music festivals, and large-scale community gatherings across Dubai."
+    },
     "imageUrl": "https://picsum.photos/id/1024/300/200"
   },
   {
     "id": "evt-012",
     "title": "Fitness & Wellness Meetup",
     "category": "Sports",
+    "description": "Start your morning with group fitness activities, wellness conversations, and opportunities to connect with people who share an interest in healthier lifestyles.",
     "date": "2027-01-18T07:00:00Z",
     "location": "Kite Beach, Dubai",
     "attendeeCount": 110,
-    "hostName": "Dubai Fitness Community",
+    "host": {
+      "id": "host-004",
+      "name": "Dubai Foodies",
+      "bio": "A food-loving community celebrating Dubai's culinary diversity through food festivals, local restaurant discoveries, and gatherings that bring food enthusiasts together."
+    },
     "imageUrl": "https://picsum.photos/id/1025/300/200"
   },
   {
     "id": "evt-013",
     "title": "Cybersecurity Summit",
     "category": "Tech",
+    "description": "Explore modern cybersecurity challenges, digital risk management, security awareness, and defensive strategies through discussions with cybersecurity professionals.",
     "date": "2027-02-05T10:00:00Z",
     "location": "Dubai Knowledge Village",
     "attendeeCount": 195,
-    "hostName": "Cyber UAE",
+    "host": {
+      "id": "host-003",
+      "name": "Startup Grind Dubai",
+      "bio": "A startup-focused community connecting entrepreneurs through networking, founder stories, mentorship, and conversations about building successful businesses."
+    },
     "imageUrl": "https://picsum.photos/id/1026/300/200"
   },
   {
     "id": "evt-014",
     "title": "Street Food Expo",
     "category": "Food",
+    "description": "Explore a showcase of street food cultures, sample inventive dishes, meet independent food entrepreneurs, and discover new flavors from different cuisines.",
     "date": "2027-02-14T12:00:00Z",
     "location": "Dubai Exhibition Centre",
     "attendeeCount": 430,
-    "hostName": "Foodpreneurs UAE",
+    "host": {
+      "id": "host-004",
+      "name": "Dubai Foodies",
+      "bio": "A food-loving community celebrating Dubai's culinary diversity through food festivals, local restaurant discoveries, and gatherings that bring food enthusiasts together."
+    },
     "imageUrl": "https://picsum.photos/id/1027/300/200"
   },
   {
     "id": "evt-015",
     "title": "Mobile App Development Meetup",
     "category": "Tech",
+    "description": "Connect with mobile developers to discuss cross-platform application development, Flutter architecture, state management, and practical mobile engineering experiences.",
     "date": "2027-03-01T15:00:00Z",
     "location": "Dubai Internet City",
     "attendeeCount": 135,
-    "hostName": "Flutter Dubai",
+    "host": {
+      "id": "host-005",
+      "name": "Dubai Photography Club",
+      "bio": "A photography community for hobbyists and professionals to share creative work, improve their camera skills, and explore visual storytelling together."
+    },
     "imageUrl": "https://picsum.photos/id/1028/300/200"
   }
 ]

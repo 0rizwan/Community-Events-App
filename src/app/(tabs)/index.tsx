@@ -1,4 +1,3 @@
-
 import { router } from "expo-router";
 import { useMemo, useState } from "react";
 import {
@@ -141,7 +140,12 @@ export default function DiscoverScreen() {
                                     event={event}
                                     isRsvped={rsvpedEventIds.includes(event.id)}
                                     onToggleRsvp={() => toggleRsvp(event.id)}
-                                    onPress={() => router.push(`/event/${event.id}`)}
+                                    onPress={() =>
+                                        router.push({
+                                            pathname: "/event/[id]",
+                                            params: { id: event.id, from: "discover" },
+                                        })
+                                    }
                                 />
                             </View>
                         ))}

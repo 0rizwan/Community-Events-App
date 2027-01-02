@@ -1,4 +1,3 @@
-
 import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
 import {
@@ -11,20 +10,30 @@ import {
 
 import { EmptyState } from "@/components/EmptyState";
 import { Screen } from "@/components/Screen";
+import { SAMPLE_ATTENDEES } from "@/constants/mockAttendees";
 import { theme } from "@/constants/theme";
 import { useEvents } from "@/features/events/context/EventsContext";
+import { getEventAttendeePreviews } from "@/utils/getEventAttendeePreviews";
 
 export default function EventDetailScreen() {
-    const { id } = useLocalSearchParams<{ id: string }>(),
-        {
-            getEvent,
-            rsvpedEventIds,
-            toggleRsvp,
-            status,
-            error,
-            refreshEvents,
-        } = useEvents(),
-        event = getEvent(id);
+    const { id, from } = useLocalSearchParams<{
+        id: string;
+        from?: string;
+    }>();
+    const {
+        getEvent,
+        rsvpedEventIds,
+        toggleRsvp,
+        status,
+        error,
+        refreshEvents,
+    } = useEvents();
+    const event = getEvent(id);
+    const backLabel =
+        from === "my-events" ? "← Back to My Events" : "← Back to Discover";
+    const attendeePreviews = event
+        ? getEventAttendeePreviews(event.id, SAMPLE_ATTENDEES)
+        : [];
 
     if (status === "idle" || status === "loading") {
         return (
@@ -41,7 +50,7 @@ export default function EventDetailScreen() {
         return (
             <Screen>
                 <Pressable onPress={() => router.back()}>
-                    <Text style={styles.back}>← Back</Text>
+                    <Text style={styles.back}>{backLabel}</Text>
                 </Pressable>
 
                 <EmptyState
@@ -64,7 +73,7 @@ export default function EventDetailScreen() {
         return (
             <Screen>
                 <Pressable onPress={() => router.back()}>
-                    <Text style={styles.back}>← Back</Text>
+                    <Text style={styles.back}>{backLabel}</Text>
                 </Pressable>
 
                 <EmptyState
@@ -79,8 +88,12 @@ export default function EventDetailScreen() {
 
     return (
         <Screen>
-            <Pressable onPress={() => router.back()}>
-                <Text style={styles.back}>← Back to Discover</Text>
+            <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={backLabel.replace("← ", "")}
+                onPress={() => router.back()}
+            >
+                <Text style={styles.back}>{backLabel}</Text>
             </Pressable>
 
             {event.imageUrl ? (
@@ -160,33 +173,26 @@ export default function EventDetailScreen() {
                 <Text style={styles.chevron}>›</Text>
             </Pressable>
 
-            <Text style={styles.section}>Attendees</Text>
-
-            {event.attendees?.length ? (
-                event.attendees.map((person) => (
+            <Text style={styles.section}>Attendee previews</Text>
+            <Text style={styles.bodySmall}>
+                Illustrative community profiles, not live attendee records.
+            </Text>
+            <View
+                style={styles.attendeeList}
+                accessibilityLabel="Sample attendee previews"
+            >
+                {attendeePreviews.map((person) => (
                     <View key={person.id} style={styles.person}>
-                        {person.avatarUrl ? (
-                            <Image
-                                source={{ uri: person.avatarUrl }}
-                                style={styles.personAvatar}
-                                contentFit="cover"
-                            />
-                        ) : (
-                            <View style={styles.personAvatarFallback}>
-                                <Text style={styles.personInitial}>
-                                    {person.name.slice(0, 1).toUpperCase()}
-                                </Text>
-                            </View>
-                        )}
-
+                        <Image
+                            source={{ uri: person.avatarUrl }}
+                            style={styles.personAvatar}
+                            contentFit="cover"
+                            transition={150}
+                        />
                         <Text style={styles.personName}>{person.name}</Text>
                     </View>
-                ))
-            ) : (
-                <Text style={styles.body}>
-                    Attendee profiles will appear when provided by the event source.
-                </Text>
-            )}
+                ))}
+            </View>
         </Screen>
     );
 }
@@ -317,6 +323,9 @@ const styles = StyleSheet.create({
         fontSize: 24,
         color: theme.colors.textMuted,
     },
+    attendeeList: {
+        marginTop: 10,
+    },
     person: {
         flexDirection: "row",
         alignItems: "center",
@@ -325,21 +334,9 @@ const styles = StyleSheet.create({
     personAvatar: {
         width: 36,
         height: 36,
-        borderRadius: 13,
+        borderRadius: 18,
         marginRight: 11,
-    },
-    personAvatarFallback: {
-        width: 36,
-        height: 36,
-        borderRadius: 13,
-        marginRight: 11,
-        backgroundColor: theme.colors.primarySoft,
-        alignItems: "center",
-        justifyContent: "center",
-    },
-    personInitial: {
-        color: theme.colors.primary,
-        fontWeight: "800",
+        backgroundColor: theme.colors.surfaceMuted,
     },
     personName: {
         color: theme.colors.text,

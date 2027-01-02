@@ -1,4 +1,3 @@
-
 import { router } from "expo-router";
 import { useMemo, useState } from "react";
 import {
@@ -85,7 +84,12 @@ export default function MyEventsScreen() {
                         event={event}
                         isRsvped={rsvpedEventIds.includes(event.id)}
                         onToggleRsvp={() => toggleRsvp(event.id)}
-                        onPress={() => router.push(`/event/${event.id}`)}
+                        onPress={() =>
+                            router.push({
+                                pathname: "/event/[id]",
+                                params: { id: event.id, from: "my-events" },
+                            })
+                        }
                     />
                 ))
             ) : (

@@ -1,5 +1,4 @@
 
-import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
 import {
     ActivityIndicator,
@@ -10,6 +9,7 @@ import {
 } from "react-native";
 
 import { EmptyState } from "@/components/EmptyState";
+import { FallbackImage } from "@/components/FallbackImage";
 import { Screen } from "@/components/Screen";
 import { theme } from "@/constants/theme";
 import { useEvents } from "@/features/events/context/EventsContext";
@@ -75,19 +75,16 @@ export default function HostProfileScreen() {
             </Pressable>
 
             <View style={styles.profile}>
-                {host.avatarUrl ? (
-                    <Image
-                        source={{ uri: host.avatarUrl }}
-                        style={styles.avatar}
-                        contentFit="cover"
-                    />
-                ) : (
-                    <View style={styles.avatarFallback}>
+                <FallbackImage
+                    uri={host.avatarUrl}
+                    style={styles.avatar}
+                    fallbackStyle={styles.avatarFallback}
+                    fallback={
                         <Text style={styles.initial}>
                             {host.name.slice(0, 1).toUpperCase()}
                         </Text>
-                    </View>
-                )}
+                    }
+                />
 
                 <Text style={styles.name}>{host.name}</Text>
 

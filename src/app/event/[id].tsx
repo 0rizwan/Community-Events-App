@@ -1,4 +1,3 @@
-import { Image } from "expo-image";
 import { router, useLocalSearchParams } from "expo-router";
 import {
     ActivityIndicator,
@@ -9,6 +8,7 @@ import {
 } from "react-native";
 
 import { EmptyState } from "@/components/EmptyState";
+import { FallbackImage } from "@/components/FallbackImage";
 import { Screen } from "@/components/Screen";
 import { SAMPLE_ATTENDEES } from "@/constants/mockAttendees";
 import { theme } from "@/constants/theme";
@@ -105,17 +105,11 @@ export default function EventDetailScreen() {
                 <Text style={styles.back}>{backLabel}</Text>
             </Pressable>
 
-            {event.imageUrl ? (
-                <Image
-                    source={{ uri: event.imageUrl }}
-                    style={styles.hero}
-                    contentFit="cover"
-                />
-            ) : (
-                <View style={styles.heroFallback}>
-                    <Text style={styles.glyph}>✦</Text>
-                </View>
-            )}
+            <FallbackImage
+                uri={event.imageUrl}
+                style={styles.hero}
+                fallbackStyle={styles.heroFallback}
+            />
 
             <Text style={styles.category}>{event.category}</Text>
             <Text style={styles.title}>{event.title}</Text>
@@ -158,19 +152,16 @@ export default function EventDetailScreen() {
                 onPress={() => event.host && router.push(`/host/${event.host.id}`)}
                 style={styles.hostCard}
             >
-                {event.host?.avatarUrl ? (
-                    <Image
-                        source={{ uri: event.host.avatarUrl }}
-                        style={styles.hostAvatar}
-                        contentFit="cover"
-                    />
-                ) : (
-                    <View style={styles.hostAvatar}>
+                <FallbackImage
+                    uri={event.host?.avatarUrl}
+                    style={styles.hostAvatar}
+                    fallbackStyle={styles.hostAvatar}
+                    fallback={
                         <Text style={styles.hostInitial}>
                             {(event.host?.name ?? "C").slice(0, 1).toUpperCase()}
                         </Text>
-                    </View>
-                )}
+                    }
+                />
 
                 <View>
                     <Text style={styles.hostName}>
@@ -192,11 +183,15 @@ export default function EventDetailScreen() {
             >
                 {attendeePreviews.map((person) => (
                     <View key={person.id} style={styles.person}>
-                        <Image
-                            source={{ uri: person.avatarUrl }}
+                        <FallbackImage
+                            uri={person.avatarUrl}
                             style={styles.personAvatar}
-                            contentFit="cover"
-                            transition={150}
+                            fallbackStyle={styles.personAvatarFallback}
+                            fallback={
+                                <Text style={styles.personInitial}>
+                                    {person.name.slice(0, 1).toUpperCase()}
+                                </Text>
+                            }
                         />
                         <Text style={styles.personName}>{person.name}</Text>
                     </View>
@@ -227,10 +222,6 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         marginBottom: 20,
-    },
-    glyph: {
-        color: theme.colors.primary,
-        fontSize: 54,
     },
     category: {
         color: theme.colors.primary,
@@ -345,7 +336,14 @@ const styles = StyleSheet.create({
         height: 36,
         borderRadius: 18,
         marginRight: 11,
-        backgroundColor: theme.colors.surfaceMuted,
+    },
+    personAvatarFallback: {
+        backgroundColor: theme.colors.primarySoft,
+    },
+    personInitial: {
+        color: theme.colors.primary,
+        fontSize: 13,
+        fontWeight: "800",
     },
     personName: {
         color: theme.colors.text,

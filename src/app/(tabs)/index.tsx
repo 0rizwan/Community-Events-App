@@ -23,6 +23,7 @@ export default function DiscoverScreen() {
         columns = width >= 768 ? 2 : 1;
 
     const [category, setCategory] = useState<EventCategory | "All">("All");
+    const [isRetrying, setIsRetrying] = useState(false);
 
     const {
         events,
@@ -35,6 +36,17 @@ export default function DiscoverScreen() {
         sourceName,
         storageError,
     } = useEvents();
+
+    const handleRetry = async () => {
+        if (isRetrying) return;
+
+        setIsRetrying(true);
+        try {
+            await refreshEvents();
+        } finally {
+            setIsRetrying(false);
+        }
+    };
 
     const visible = useMemo(
         () => getEventsByCategory(category),
@@ -96,7 +108,7 @@ export default function DiscoverScreen() {
             {(status === "idle" || status === "loading") && (
                 <View style={styles.loading}>
                     <ActivityIndicator color={theme.colors.primary} />
-                    <Text style={styles.subtitle}>Finding events…</Text>
+                    <Text style={styles.subtitle}>{isRetrying ? "Retrying…" : "Finding events…"}</Text>
                 </View>
             )}
 
@@ -106,10 +118,11 @@ export default function DiscoverScreen() {
                     message={error ?? "Please try again."}
                     action={
                         <Pressable
-                            onPress={() => void refreshEvents()}
-                            style={styles.retry}
+                            onPress={() => void handleRetry()}
+                            disabled={isRetrying}
+                            style={[styles.retry, isRetrying && styles.retryDisabled]}
                         >
-                            <Text style={styles.retryText}>Try again</Text>
+                            <Text style={styles.retryText}>{isRetrying ? "Retrying…" : "Try again"}</Text>
                         </Pressable>
                     }
                     icon="!"
@@ -262,6 +275,9 @@ const styles = StyleSheet.create({
     retryText: {
         color: theme.colors.white,
         fontWeight: "700",
+    },
+    retryDisabled: {
+        opacity: 0.65,
     },
     grid: {
         width: "100%",

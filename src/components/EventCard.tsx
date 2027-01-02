@@ -1,8 +1,7 @@
 
-import { Image } from "expo-image";
-import { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 
+import { FallbackImage } from "@/components/FallbackImage";
 import { theme } from "@/constants/theme";
 import type { CommunityEvent } from "@/types/event";
 
@@ -31,8 +30,6 @@ export function EventCard({
     onToggleRsvp: () => void;
     onPress: () => void;
 }) {
-    const [imageFailed, setImageFailed] = useState(false);
-
     return (
         <View style={styles.card}>
             <Pressable
@@ -41,19 +38,11 @@ export function EventCard({
                 onPress={onPress}
             >
                 <View style={styles.imageWrap}>
-                    {event.imageUrl && !imageFailed ? (
-                        <Image
-                            source={{ uri: event.imageUrl }}
-                            style={styles.image}
-                            contentFit="cover"
-                            transition={180}
-                            onError={() => setImageFailed(true)}
-                        />
-                    ) : (
-                        <View style={styles.fallback}>
-                            <Text style={styles.glyph}>✦</Text>
-                        </View>
-                    )}
+                    <FallbackImage
+                        uri={event.imageUrl}
+                        style={styles.image}
+                        fallbackStyle={styles.fallback}
+                    />
 
                     <View style={styles.category}>
                         <Text style={styles.categoryText}>{event.category}</Text>
@@ -125,10 +114,6 @@ const styles = StyleSheet.create({
         alignItems: "center",
         justifyContent: "center",
         backgroundColor: "#E9EAFE",
-    },
-    glyph: {
-        fontSize: 42,
-        color: theme.colors.primary,
     },
     category: {
         position: "absolute",

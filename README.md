@@ -15,13 +15,30 @@ The application foundation includes:
 - Web route paths at `/event/{id}` and native scheme `eventsapp://event/{id}`.
 - Reducer, storage and EventCard RSVP tests.
 
-## Data integration status
+## Data sources
 
-The replacement API and local JSON sources are pending from the assignment team. No event records have been fabricated or bundled as production content. The repository currently uses an explicitly empty repository implementation so the app can be developed without coupling screens to an unverified schema.
+The app supports two independently selectable sources that normalize into the
+same `CommunityEvent` model:
 
-When the corrected sources arrive, implement independent source adapters that validate their payloads and normalize them to the canonical `CommunityEvent` model in `src/types/event.ts`. The source selection belongs in `src/services/data-sources/`; screens and components must remain source-agnostic.
+- **Mocki API** (default): `GET https://mocki.io/v1/a29f4230-c72c-4b81-976d-e2025f093cf9`
+- **Bundled JSON**: `src/data/sample.json`
 
-The event model supports optional descriptions, host profiles and attendee details. The UI displays clear fallback copy when a source does not provide those optional details.
+The source is selected with `EXPO_PUBLIC_EVENTS_SOURCE=api` or
+`EXPO_PUBLIC_EVENTS_SOURCE=local`. API mode falls back to the bundled JSON by
+default if the request or payload validation fails. The Discover screen displays
+the active source, including when fallback is used. Set
+`EXPO_PUBLIC_EVENTS_FALLBACK=false` to disable fallback.
+
+Copy `.env.example` to `.env` to configure these values, then restart Expo
+after changing them.
+
+The supplied records include event identity, title, category, date, location,
+attendee count, host name and cover image. They do not include descriptions,
+host biographies/avatars, or attendee profiles/avatars. The app therefore
+shows explicit unavailable-content messages instead of inventing those details.
+The provided event dates are all in 2025/early 2026, so they are historical as
+of January 2027; the upcoming My Events section will remain empty for these
+records unless the source is updated with future events.
 
 ## Requirements
 
